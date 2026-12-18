@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head><style>@view-transition { navigation: auto; }</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ayush Lambat — AL Media | Films & Photography</title>
+    <meta
+      name="description"
+      content="Wedding films, photography and cinematic edits by Ayush Lambat, AL Media."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="image" href="assets/solar.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="journal.css" />
+    <script defer src="collections.js"></script>
+    <script defer src="fabric.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="journal.js"></script>
+    <script defer src="cinema.js"></script>
+  </head>
+  <body>
+    <div id="intro" hidden aria-hidden="true">
+      <img src="mark.svg" alt="" />
+      <div>AL MEDIA</div>
+      <i></i><output>00%</output>
+    </div>
+    <script>
+      try {
+        if (!location.hash && !sessionStorage.alIntro && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.getElementById("intro").hidden = false;
+          sessionStorage.alIntro = "1";
+        }
+      } catch {}
+    </script>
+    <header>
+      <button class="brand" data-go="home">
+        <img src="mark.svg" alt="AL Media" />Ayush Lambat.
+      </button>
+      <div class="studio">AL Media <span></span> Shoot · Edit · Create</div>
+      <nav>
+        <button data-go="work">Work</button
+        ><button data-go="stories">Stories</button
+        ><button data-go="contact">Contact</button>
+      </nav>
+    </header>
+    <main>
+      <section id="opening" aria-label="Ayush Lambat">
+        <div class="sunset">
+          <svg
+            class="landscape"
+            viewBox="0 0 3344 1882"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="feather">
+                <stop offset="0.76" stop-color="white" />
+                <stop offset="1" stop-color="black" />
+              </radialGradient>
+              <mask id="plate">
+                <ellipse
+                  cx="374"
+                  cy="231"
+                  rx="170"
+                  ry="188"
+                  fill="url(#feather)"
+                />
+                <ellipse
+                  cx="609"
+                  cy="535"
+                  rx="360"
+                  ry="183"
+                  fill="url(#feather)"
+                />
+              </mask>
+              <mask id="skin">
+                <ellipse
+                  cx="374"
+                  cy="248"
+                  rx="76"
+                  ry="116"
+                  fill="url(#feather)"
+                />
+              </mask>
+              <filter id="sunlight" color-interpolation-filters="sRGB">
+                <feColorMatrix
+                  values="1.09 0 0 0 0  0 .93 0 0 0  0 0 .81 0 0  0 0 0 1 0"
+                />
+              </filter>
+              <g id="base">
+                <image href="assets/solar.webp" width="3344" height="1882" />
+                <g transform="translate(1280 0)">
+                  <image
+                    href="assets/clean-suit.webp"
+                    width="960"
+                    height="1080"
+                    mask="url(#plate)"
+                  />
+                  <g mask="url(#skin)" opacity=".85">
+                    <image
+                      href="assets/ayush-face.webp"
+                      x="260"
+                      y="64"
+                      width="231"
+                      height="317"
+                      preserveAspectRatio="none"
+                      filter="url(#sunlight)"
+                    />
+                  </g>
+                </g>
+              </g>
+            </defs>
+            <use href="#base" />
+          </svg>
+          <svg
+            class="sky-edge west"
+            viewBox="0 0 1222 1882"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <use href="#base" />
+          </svg>
+          <svg
+            class="sky-edge east"
+            viewBox="2122 0 1222 1882"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <use href="#base" />
+          </svg>
+          <div class="reel" aria-label="Selected client photographs">
+            <div id="wheel"></div>
+          </div>
+          <svg
+            class="portrait"
+            viewBox="0 0 900 506"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="suit">
+                <path
+                  clip-rule="evenodd"
+                  d="M415 90 L465 90 472 99 501 111 505 119 510 140 513 152 517 185 516 201 511 222 504 242 494 259 494 291 503 338 510 367 514 418 520 444 529 457 529 469 495 474 483 444 473 400 457 344 452 328 443 268 428 322 411 391 398 443 394 464 365 469 383 431 378 402 391 340 398 307 397 259 389 260 376 222 372 189 378 155 389 115 391 110 415 98Z M399 174 L402 190 397 207 394 197 396 188Z M489 174 L493 186 493 197 491 206 487 191Z"
+                />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#suit)">
+              <use href="#base" transform="scale(.26913876 .26886291)" />
+            </g>
+          </svg>
+          <div class="portrait" aria-hidden="true">
+            <canvas id="wind" width="960" height="1080"></canvas>
+          </div>
+          <div class="flare"></div>
+          <canvas id="embers" aria-hidden="true"></canvas>
+        </div>
+        <div class="headline">
+          <small>Hi, I’m Ayush</small>
+          <h1>Wedding Films<br /><i>&amp; Edits</i></h1>
+          <button class="pill play" id="watch">
+            <span>▶</span> Watch showreel · 00:30
+          </button>
+        </div>
+        <div class="note">
+          From the quiet before the vows to the last dance, I film the moments
+          you’ll want to come back to.<strong>Ayush Lambat</strong>
+        </div>
+        <button id="pause" aria-label="Pause carousel">Ⅱ</button>
+        <button id="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+        </button>
+      </section>
+      <section id="work">
+        <small>AL Media &nbsp; / &nbsp; Client archive</small>
+        <div class="collection">
+          <h2>Selected <i>work</i></h2>
+          <div id="filters">
+            <button aria-pressed="true">Highlights</button><button>Films</button
+            ><button>Photography</button>
+          </div>
+        </div>
+        <div id="grid"></div>
+        <button id="more">View more ↓</button>
+      </section>
+      <section id="stories" class="journal">
+        <small>AL Media / Wedding journal</small>
+        <h2>Two people, <i>one story.</i></h2>
+        <div class="chapters"></div>
+        <button id="allStories" class="outline">More stories ↓</button>
+      </section>
+      <section id="motion">
+        <div class="stage">
+          <img loading="lazy" class="camera" src="assets/camera.webp" alt="" />
+          <div class="finder"><b>● REC</b><time></time>4K &nbsp; 24 FPS</div>
+          <div class="beam">
+            <button data-project="3">
+                <img loading="lazy" src="assets/john1.jpg" alt="" />
+                <span>Ankita &amp; John<br />A Wedding Film</span>
+                <em>▶ &nbsp; PLAY FILM</em>
+                <img loading="lazy" src="assets/c3.jpg" alt="" />
+              </button>
+          </div>
+        </div>
+      </section>
+      <section id="grade" class="journal split">
+        <div>
+          <small>Editing room / Interactive study</small>
+          <h2>One frame.<br /><i>Two moods.</i></h2>
+          <p>
+            Drag across the portrait to compare the delivered photograph with a
+            warmer, softer treatment created for this preview.
+          </p>
+        </div>
+        <div class="compare">
+          <img loading="lazy" src="assets/p32.jpg" alt="Couple in a garden" />
+          <img loading="lazy" class="graded" src="assets/p32.jpg" alt="" />
+          <span>Before · Delivered</span><span>After · Demo grade</span>
+          <b aria-hidden="true">↔</b>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Compare photograph and warm grade"
+          />
+        </div>
+      </section>
+      <section id="reviews" class="journal">
+        <small>Client notes</small>
+        <h2>In your <i>words.</i></h2>
+        <div id="quotes"></div>
+        <details>
+          <summary>Share your experience with AL Media</summary>
+          <form id="review">
+            <label
+              >Your name<input required name="name" maxlength="60"
+            /></label>
+            <label
+              >Your experience<textarea
+                name="message"
+                maxlength="600"
+                required
+                rows="4"
+              ></textarea>
+            </label>
+            <label class="consent"
+              ><input type="checkbox" name="permission" /> AL Media may publish
+              my name and review.</label
+            >
+            <button class="pill">Review in WhatsApp ↗</button>
+          </form>
+        </details>
+      </section>
+      <section id="booking" class="journal split">
+        <div>
+          <small>Wedding enquiries</small>
+          <h2>Check <i>availability.</i></h2>
+          <p>
+            Share your plans with Ayush. You’ll review your message in WhatsApp
+            before sending it. Dates are confirmed personally.
+          </p>
+        </div>
+        <form id="enquiry">
+          <label
+            >Your name<input
+              required
+              name="name"
+              maxlength="70"
+              autocomplete="name"
+          /></label>
+          <label>Event date<input type="date" name="date" required /></label>
+          <label
+            >City or venue<input required name="location" maxlength="120"
+          /></label>
+          <label
+            >Coverage<select name="service">
+              <option>Film & photography</option>
+              <option>Wedding film</option>
+              <option>Photography</option>
+              <option>Pre-wedding</option>
+              <option>Reels & editing</option>
+            </select></label
+          >
+          <label
+            >Budget (₹)<input
+              name="budget"
+              type="number"
+              min="1"
+              placeholder="To be discussed"
+          /></label>
+          <button class="pill">Continue to WhatsApp ↗</button>
+        </form>
+      </section>
+      <section id="contact">
+        <div class="contact-copy">
+          <small>Wedding enquiries</small>
+          <h2>Let’s <i>talk.</i></h2>
+          <a class="pill" href="#booking"><span>↗</span>Check availability</a>
+          <a class="phone" href="tel:+919302711129">+91 93027 11129</a>
+        </div>
+        <div class="shade"></div>
+        <div id="ring"></div>
+        <div class="card">
+          <img src="assets/contact.webp" alt="" />Ayush Lambat<em
+            >AL Media · Shoot / Edit / Create</em
+          ><a href="tel:+919302711129">+91 93027 11129 ↗</a>
+        </div>
+        <footer>
+          <div>
+            <button id="gallery">Gallery</button
+            ><button id="profile">Profile</button
+            ><button data-go="home">Back to top ↑</button>
+          </div>
+          <em>© AL MEDIA &nbsp; · &nbsp; SHOOT / EDIT / CREATE</em>
+        </footer>
+      </section>
+    </main>
+    <dialog id="viewer">
+      <div class="bar"><span></span><button aria-label="Close">×</button></div>
+      <div id="media"></div>
+      <div class="bar">
+        <button class="back">← Prev</button
+        ><a target="_blank" rel="noopener">Open in Drive ↗</a
+        ><a id="related" hidden>Story ↗</a
+        ><button class="forward">Next →</button>
+      </div>
+    </dialog>
+    <dialog id="screening" aria-label="AL Media wedding showreel">
+      <div class="bar">
+        AL MEDIA &nbsp; / &nbsp; SHOWREEL
+        <select id="quality" aria-label="Showreel quality">
+          <option value="1080">1080p</option>
+          <option value="540">540p</option>
+          <option value="360">360p</option>
+        </select>
+        <button aria-label="Close showreel">×</button>
+      </div>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="assets/c3.jpg"
+      ></video>
+    </dialog>
+    <div id="cursor"></div>
+  </body>
+</html>

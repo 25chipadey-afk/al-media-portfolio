@@ -1,0 +1,248 @@
+#screening video {
+  width: 100%;
+  display: block;
+  max-height: 75svh;
+  background: black;
+}
+.journal {
+  padding: clamp(80px, 8vw, 160px) 5vw;
+  border-top: 1px solid #fff2;
+}
+.journal p,
+.chapter p {
+  max-width: 38ch;
+  font: clamp(17px, 1.5vw, 24px)/1.55 Georgia;
+  color: #bcbab7;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 7vw;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 46px 22px;
+  margin: 50px 0;
+}
+.chapters:not(.expanded) a:nth-child(n + 7) {
+  display: none;
+}
+.chapters a {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.chapters img {
+  width: 100%;
+  aspect-ratio: 1.36;
+  object-fit: cover;
+  margin-bottom: 8px;
+  transition: filter 0.4s;
+}
+.chapters a:hover img {
+  filter: brightness(1.18);
+}
+.chapters span,
+summary {
+  font: clamp(20px, 2vw, 32px) Georgia;
+}
+.outline {
+  display: block;
+  width: fit-content;
+  border: 1px solid #888;
+  padding: 14px 22px;
+  border-radius: 50px;
+  margin: auto;
+}
+#grade,
+#booking {
+  background: #141515;
+}
+.compare {
+  --split: 50%;
+  position: relative;
+  aspect-ratio: 1.2;
+  isolation: isolate;
+  overflow: hidden;
+}
+.compare img,
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+.compare input {
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare:focus-within {
+  outline: 2px solid gold;
+}
+.graded {
+  clip-path: inset(0 0 0 var(--split));
+  filter: sepia(0.44) contrast(0.93) brightness(1.05) saturate(1.2);
+}
+.compare b {
+  position: absolute;
+  left: var(--split);
+  top: 50%;
+  translate: -50% -50%;
+  background: white;
+  color: black;
+  font-size: 21px;
+  padding: 10px;
+  border-radius: 50%;
+}
+.compare b:before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 130vh;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: white;
+  z-index: -1;
+}
+.compare span {
+  position: absolute;
+  bottom: 12px;
+  left: 10px;
+  background: #080808bd;
+  padding: 7px;
+  font-size: 12px;
+}
+.compare span + span {
+  right: 10px;
+  left: auto;
+}
+.journal form {
+  display: grid;
+  gap: 20px;
+  max-width: 660px;
+  color: #ddd;
+}
+.journal form :is(input, textarea, select) {
+  color-scheme: dark;
+  display: block;
+  font: 16px dm;
+  padding: 12px;
+  background: #202122;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 7px;
+  color: white;
+}
+.journal form .pill {
+  padding: 16px 20px;
+}
+.journal form input[type="checkbox"] {
+  display: inline;
+  width: auto;
+}
+summary {
+  cursor: pointer;
+  margin: 30px 0;
+}
+blockquote {
+  font: 24px Georgia;
+  margin: 32px 0;
+}
+cite {
+  display: block;
+  margin-top: 16px;
+  font: 14px dm;
+}
+.chapter {
+  max-width: 1400px;
+  margin: auto;
+  padding: 32px 5vw 90px;
+  text-align: center;
+}
+.chapter .links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 70px;
+}
+.chapter h1 {
+  font-size: clamp(40px, 7vw, 120px);
+}
+.chapter p {
+  margin: 30px auto 50px;
+  max-width: 52ch;
+}
+.chapter article {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px auto;
+}
+.chapter article img {
+  flex: 1 1 40%;
+  width: 40%;
+  min-width: 0;
+  object-fit: cover;
+  max-height: 88svh;
+}
+.chapter article img:first-child {
+  flex-basis: 100%;
+  object-fit: contain;
+  background: #111;
+}
+.chapter article img:only-child {
+  max-height: 78svh;
+}
+.chapter iframe {
+  border: none;
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  margin: 30px 0;
+}
+.chapter .links:last-child {
+  margin: 70px 0 0;
+  gap: 30px;
+}
+.chapter .links a:hover,
+summary:hover,
+.outline:hover {
+  color: #ffc315;
+}
+@media (max-width: 800px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+  .chapters small {
+    font-size: 9px;
+  }
+  .chapters span {
+    font-size: 19px;
+  }
+  .chapters img {
+    aspect-ratio: 4/5;
+  }
+  .chapter article img {
+    flex-basis: 100%;
+    object-fit: contain;
+  }
+  .chapter iframe {
+    aspect-ratio: 4/3;
+  }
+  .compare span {
+    font-size: 10px;
+  }
+  .journal h2 {
+    font-size: 38px;
+  }
+}
