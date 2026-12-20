@@ -108,45 +108,12 @@ nav button.active {
   overflow: hidden;
   isolation: isolate;
 }
-.landscape,
-.portrait {
+#silk {
   position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50%;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  width: auto;
-  aspect-ratio: 3344 / 1882;
   pointer-events: none;
-}
-/* Keep the subject at its native aspect. Only extend the sky on wide screens. */
-.sky-edge {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-  height: 100%;
-  width: calc(50% - 23.91073cqh + 0.5px);
-}
-.east {
-  right: 0;
-}
-.west {
-  left: 0;
-}
-@container (aspect-ratio > 3344/1882) {
-  .sky-edge {
-    display: block;
-  }
-}
-.portrait {
-  z-index: 2;
-}
-#wind {
-  position: absolute;
-  left: 38.277512%;
-  width: 28.708134%;
-  height: 57.38576%;
-  top: 0;
 }
 .sunset:after {
   content: "";
@@ -906,8 +873,8 @@ dialog::backdrop {
     background: linear-gradient(#080608, transparent 7%, transparent 91%, #080608);
   }
   #wheel {
-    width: clamp(94vw, 98cqh, 142vw);
-    top: 40%;
+    width: clamp(108vw, 116cqh, 168vw);
+    top: 43%;
   }
   #pause {
     top: 56%;

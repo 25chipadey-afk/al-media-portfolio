@@ -37,18 +37,9 @@ screening.onclose = () => {
 const compare = $(".compare");
 compare.querySelector("input").oninput = (e) =>
   compare.style.setProperty("--split", e.target.value + "%");
-const dateField = $("#enquiry input[type=date]");
-function localDate() {
-  const d = new Date();
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
-}
-dateField.min = localDate();
 for (const form of all(".journal form")) {
   form.onsubmit = (e) => {
     e.preventDefault();
-    if (form.id === "enquiry") dateField.min = localDate();
     for (const field of form.querySelectorAll("input[required],textarea")) {
       field.setCustomValidity(
         field.value.trim() ? "" : "Please enter a value.",
@@ -68,10 +59,8 @@ for (const form of all(".journal form")) {
           ]
         : [
             "Hi Ayush, I’m " + v.name + ". Are you available?",
-            "Date: " + v.date,
             "Venue: " + v.location,
             "Coverage: " + v.service,
-            "Budget: " + (v.budget ? "₹" + v.budget : "To be discussed"),
           ];
     window.open(
       "https://wa.me/919302711129?text=" +

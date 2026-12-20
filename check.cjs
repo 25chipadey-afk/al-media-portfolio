@@ -62,12 +62,12 @@ const { chromium } = require("playwright");
     });
     for (const [name, value] of Object.entries({
       name: "Test & Co",
-      date: "2035-02-01",
       location: "Pune",
-      budget: "50000",
     }))
       await page.fill("#enquiry [name=" + name + "]", value);
     await page.click("#enquiry button");
+    assert.equal(await page.locator('#enquiry [name=date], #enquiry [name=budget]').count(), 0);
+    assert.doesNotMatch(await page.evaluate(() => decodeURIComponent(window.destination)), /Date:|Budget:|undefined/);
     assert.match(
       await page.evaluate(() => decodeURIComponent(window.destination)),
       /Pune/,

@@ -158,44 +158,12 @@ function paint() {
       Math.atan2(0.68 * x, d) +
       "rad)";
     tile.style.opacity = visible;
-    const enabled = visible > 0.4 && Math.abs(x) * radius > height * 0.11;
+    const enabled = visible > 0.4;
     tile.style.pointerEvents = enabled ? "auto" : "none";
     if (tile.tabIndex !== (enabled ? 0 : -1)) tile.tabIndex = enabled ? 0 : -1;
   });
 }
-const fabric = $("#wind").getContext("2d");
-function windFrame(t) {
-  fabric.clearRect(0, 0, 960, 1080);
-  drawFabric(fabric, t);
-}
-windFrame(0.4);
-// Two depths of backlit dust lifted from the rock beside the shoes.
-const dust = document.createElement("canvas");
-dust.width = dust.height = 64;
-const dc = dust.getContext("2d");
-const glow = dc.createRadialGradient(32,32,0,32,32,32);
-glow.addColorStop(0, "#ffda95");
-glow.addColorStop(.42, "#ffac524d");
-glow.addColorStop(1, "#ff883300");
-dc.fillStyle = glow;
-dc.fillRect(0,0,64,64);
-function groundDust() {
-  for (let i = 0; i < 84; i++) {
-    const side = i % 2 ? 1 : -1, haze = i < 22;
-    const t = (elapsed * (.17 + (i % 7) * .017) + i * .618034) % 1;
-    const depth = (i % 5) / 5;
-    const x = width / 2 + height * (side * (.119 + .036 * Math.cos(i) + .085*t)
-      + .045*t*t + .016*Math.sin(i + t*6) + px * depth * .018);
-    const y = height * (.933 - (.055 + depth*.115)*t + .008*Math.sin(i*7+t*9));
-    const r = height * (haze ? .035 + .055*t : .0017 + .004*depth);
-    brush.globalAlpha = Math.sin(Math.PI*t) * (haze ? .145 : .72);
-    const ry = haze ? r*.45 : r;
-    brush.drawImage(dust, x-r, y-ry, r*2, ry*2);
-  }
-  brush.globalAlpha = 1;
-}
 function atmosphere(dt) {
-  windFrame(elapsed + 0.4);
   elapsed += dt * 0.001;
   brush.clearRect(0, 0, width, height);
   brush.fillStyle = "#ffce80";
@@ -211,7 +179,6 @@ function atmosphere(dt) {
     brush.ellipse(x, y, p.size * 0.52, p.size * 1.2, 0.5, 0, Math.PI * 2);
     brush.fill();
   }
-  groundDust();
   flare.style.transform =
     "translate3d(" +
     width * (0.5 + px * 0.5) +
@@ -557,11 +524,60 @@ function draw() {
   );
   if (section !== "contact") overlay();
 }
+// Render the satin folds once per size, separately from the animated motes.
+function drawSilk() {
+  const canvas = $("#silk");
+  const scale = Math.min(devicePixelRatio, 2, 2200 / Math.max(width, height));
+  const w = Math.round(width * scale), h = Math.round(height * scale);
+  if (canvas.width === w && canvas.height === h) return;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#100e12";
+  ctx.fillRect(0, 0, w, h);
+  const shades = ["#100e1200","#20191abd","#50372c","#b2865d","#543829","#291e1d","#151114bd","#0b090c00"];
+  function fold(y, bend, tilt, depth, opacity) {
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, "#e5af76");
+    grad.addColorStop(.48, "#422f29");
+    grad.addColorStop(1, "#ffdb9c");
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    for (let i = 0; i < w; i++) {
+      const u = i / w;
+      const edge = h * (y + bend*Math.sin(u*5.4 + .2) + tilt*u);
+      const size = h * depth * (1 + .55*Math.cos(6*u + y*4));
+      const band = ctx.createLinearGradient(0,edge,0,edge+size);
+      shades.forEach((color,j) => band.addColorStop([0,.14,.24,.29,.36,.5,.76,1][j],color));
+      ctx.fillStyle = band;
+      ctx.fillRect(i,edge,1,size);
+    }
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = .65*scale;
+    for(let j=0;j<45;j++) {
+      ctx.globalAlpha = opacity * (j===0 ? .85 : .22*(1-j/45));
+      ctx.beginPath();
+      for(let i=0;i<=w;i+=3) {
+        const u=i/w;
+        ctx.lineTo(i,h*(y+bend*Math.sin(u*5.4+.2)+tilt*u+
+          depth*(.29+j*.007)*(1+.55*Math.cos(6*u+y*4))));
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  fold(-.21,.12,.04,.73,.72);
+  fold(-.09,.16,.09,.48,.66);
+  fold(.48,-.15,.09,.68,.62);
+  fold(.48,.11,-.08,.64,.8);
+  fold(.72,.09,-.18,.52,.58);
+}
 function resize() {
   h = $("#opening").offsetHeight;
   radius = wheel.clientWidth / 2;
   width = sunset.clientWidth;
   height = sunset.clientHeight;
+  drawSilk();
   sparks.width = width;
   sparks.height = height;
   paint();

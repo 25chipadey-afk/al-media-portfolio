@@ -2,12 +2,7 @@
   const intro = $("#intro");
   if (!intro.hidden) {
     const startTime = performance.now();
-    const images = ["solar.webp", "ayush-face.webp", "clean-suit.webp"].map(src => {
-      const image = new Image();
-      image.src = "assets/" + src;
-      return image.decode();
-    });
-    const tasks = [...images, document.fonts.ready,
+    const tasks = [document.fonts.ready,
       ...panels.filter(tile => tile.style.opacity !== "0").map(tile => tile.querySelector("img").decode())];
     let ready = 0;
     const advance = () => ready++;
